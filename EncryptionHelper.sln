@@ -1,0 +1,37 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 15
+VisualStudioVersion = 15.0.28307.572
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EncryptionHelper", "EncryptionHelper\EncryptionHelper.csproj", "{44DD5E7D-B2C3-4FE0-9F98-A5C9AB9A0DA1}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EncryptionManager", "EncryptionManager\EncryptionManager.csproj", "{8EB2F87D-3830-4C68-8E27-E3D355CEB2FA}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GenericSQLEncryptor", "GenericSQLEncryptor\GenericSQLEncryptor.csproj", "{D597DDD9-1378-4509-BF3A-DE7DD718BC31}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{44DD5E7D-B2C3-4FE0-9F98-A5C9AB9A0DA1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{44DD5E7D-B2C3-4FE0-9F98-A5C9AB9A0DA1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{44DD5E7D-B2C3-4FE0-9F98-A5C9AB9A0DA1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{44DD5E7D-B2C3-4FE0-9F98-A5C9AB9A0DA1}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8EB2F87D-3830-4C68-8E27-E3D355CEB2FA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8EB2F87D-3830-4C68-8E27-E3D355CEB2FA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8EB2F87D-3830-4C68-8E27-E3D355CEB2FA}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8EB2F87D-3830-4C68-8E27-E3D355CEB2FA}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D597DDD9-1378-4509-BF3A-DE7DD718BC31}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D597DDD9-1378-4509-BF3A-DE7DD718BC31}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D597DDD9-1378-4509-BF3A-DE7DD718BC31}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D597DDD9-1378-4509-BF3A-DE7DD718BC31}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {6A167624-6306-4FE0-97AF-A6104835E961}
+	EndGlobalSection
+EndGlobal
