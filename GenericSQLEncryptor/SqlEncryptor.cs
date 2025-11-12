@@ -57,7 +57,7 @@ namespace GenericSQLEncryptor
                 update.ExecuteNonQuery();
 
 
-                cmd.CommandText = ("UPDATE '"+ TableName +"'")
+                cmd.CommandText = ("UPDATE '" + TableName + "'");
             }
             
 

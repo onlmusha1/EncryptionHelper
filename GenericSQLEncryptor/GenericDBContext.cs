@@ -7,6 +7,8 @@ using System.Security.Cryptography;
 using System.Collections;
 using System.Threading;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.ChangeTracking;
+using System.Data.Entity.Infrastructure;
 
 namespace GenericSQLEncryptor
 {
@@ -15,8 +17,9 @@ namespace GenericSQLEncryptor
         private readonly string ConnectionString;
         private readonly string MigrationsTable;
         private readonly string Schema;
+        private readonly GenericTypedDictionary<string, object> _Dict = new GenericTypedDictionary<string, object>(null);
 
-        private List<DbEntityEntry> entries = new List<DbEntityEntry>();
+        private List<EntityEntry> entries = new List<EntityEntry>();
         
         public GenericDBContext(string connectionString, string migrationsTable, string schema)
         {
@@ -63,10 +66,7 @@ namespace GenericSQLEncryptor
         public void TryDecryptColumns(string Key, string IV, ValidBlockSizes size = ValidBlockSizes.bit256, PaddingMode padding = PaddingMode.PKCS7, CipherMode cipher = CipherMode.CBC, SymmetricAlgorithmEncryptionTypes type = SymmetricAlgorithmEncryptionTypes.Rijndael)
         {
             EncryptionService decrypt = new EncryptionService(Key, IV, size, padding, cipher, type);
-            foreach(Type className in this.classNames)
-            {
-                DbSet<className>().
-            }
+            
             foreach(var dbSet in this._Dict)
             {
                 var allEntities = dbSet.Select(a => a).ToList();
@@ -74,9 +74,11 @@ namespace GenericSQLEncryptor
                 {
                     if(allEntities[i] is string encryptedValue)
                     {
-                        allEntities[i] = decrypt.DecryptObj<>(encryptedValue, )
+                        var entityType = allEntities[i].GetType();
+                        var className = entityType.Name;
+                        //Needs to be more generic: allEntities[i] = decrypt.DecryptObj<>((string)allEntities[i], className);
                     }
-                    allEntities[i] = decrypt.DecryptObj<typeof()>((string)allEntities[i]);
+                    
                 }
 
             }
@@ -105,7 +107,7 @@ namespace GenericSQLEncryptor
             where T : DbEntityEntry
         {
             DbSet<T> specificSet = base.Set<T>();
-            this.entries.Add(specificSet);
+            //this.entries.Add(specificSet);
         }
     }
 
